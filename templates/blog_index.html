@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Blog - {{ profile.name or profile.login }}{% endblock %}
+{% block css_path %}../style.css{% endblock %}
+{% block js_particles %}../particles.js{% endblock %}
+{% block js_scroll %}../scroll.js{% endblock %}
+{% block home_path %}../index.html{% endblock %}
+{% block nav_projects %}../index.html{% endblock %}
+{% block nav_skills %}../index.html{% endblock %}
+{% block nav_blog %}index.html{% endblock %}
+{% block nav_contact %}../index.html{% endblock %}
+
+{% block content %}
+<section class="section blog-listing">
+    <h1 class="section-title fade-in">Blog</h1>
+    {% for post in posts %}
+    <a href="{{ post.slug }}.html" class="blog-list-item glass fade-in">
+        <time>{{ post.date }}</time>
+        <h2>{{ post.title }}</h2>
+        {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

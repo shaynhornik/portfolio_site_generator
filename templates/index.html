@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-content fade-in">
+        <img src="{{ profile.avatar_url }}" alt="{{ profile.name or profile.login }}" class="hero-avatar">
+        <h1 class="hero-name">{{ profile.name or profile.login }}</h1>
+        {% if profile.bio %}
+        <p class="hero-bio">{{ profile.bio }}</p>
+        {% endif %}
+        <div class="hero-meta">
+            {% if profile.location %}
+            <span class="meta-item">{{ profile.location }}</span>
+            {% endif %}
+            {% if profile.company %}
+            <span class="meta-item">{{ profile.company }}</span>
+            {% endif %}
+            {% if profile.blog %}
+            <span class="meta-item"><a href="{{ profile.blog if profile.blog.startswith('http') else 'https://' + profile.blog }}">{{ profile.blog }}</a></span>
+            {% endif %}
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-value">{{ profile.public_repos }}</span>
+                <span class="stat-label">Repos</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ profile.followers }}</span>
+                <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ total_stars }}</span>
+                <span class="stat-label">Stars</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+    <h2 class="section-title fade-in">Featured Projects</h2>
+    <div class="projects-grid">
+        {% for repo in repos %}
+        <a href="{{ repo.html_url }}" class="project-card glass fade-in" target="_blank" rel="noopener">
+            <h3 class="project-name">{{ repo.name }}</h3>
+            <p class="project-desc">{{ repo.description or '' }}</p>
+            <div class="project-meta">
+                {% if repo.language %}
+                <span class="project-lang">
+                    <span class="lang-dot" style="background:{{ language_colors.get(repo.language, default_color) }}"></span>
+                    {{ repo.language }}
+                </span>
+                {% endif %}
+                <span class="project-stars">{{ repo.stargazers_count }}</span>
+                <span class="project-forks">{{ repo.forks_count }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+    <h2 class="section-title fade-in">Skills</h2>
+    <div class="skills-container glass fade-in">
+        {% for lang, pct in language_stats %}
+        <div class="skill-row">
+            <div class="skill-info">
+                <span class="lang-dot" style="background:{{ language_colors.get(lang, default_color) }}"></span>
+                <span class="skill-name">{{ lang }}</span>
+                <span class="skill-pct">{{ "%.1f"|format(pct) }}%</span>
+            </div>
+            <div class="skill-bar-bg">
+                <div class="skill-bar" style="width:{{ pct }}%;background:{{ language_colors.get(lang, default_color) }}"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Blog -->
+{% if blog_posts %}
+<section class="section" id="blog">
+    <h2 class="section-title fade-in">Blog</h2>
+    <div class="blog-grid">
+        {% for post in blog_posts[:3] %}
+        <a href="{{ post.url }}" class="blog-card glass fade-in">
+            <time class="blog-date">{{ post.date }}</time>
+            <h3 class="blog-title">{{ post.title }}</h3>
+            {% if post.summary %}
+            <p class="blog-summary">{{ post.summary }}</p>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% if blog_posts|length > 3 %}
+    <div class="blog-more fade-in">
+        <a href="blog/index.html" class="btn">View All Posts</a>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+<!-- Activity -->
+{% if activity %}
+<section class="section" id="activity">
+    <h2 class="section-title fade-in">Recent Activity</h2>
+    <div class="activity-list glass fade-in">
+        {% for event in activity %}
+        <div class="activity-item">
+            <span class="activity-icon">{{ event.icon }}</span>
+            <span class="activity-desc">{{ event.description }}</span>
+            <span class="activity-date">{{ event.date }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Contact -->
+<section class="section" id="contact">
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <div class="contact-links fade-in">
+        <a href="https://github.com/{{ profile.login }}" class="contact-link glass" target="_blank" rel="noopener">GitHub</a>
+        {% if profile.twitter_username %}
+        <a href="https://twitter.com/{{ profile.twitter_username }}" class="contact-link glass" target="_blank" rel="noopener">Twitter</a>
+        {% endif %}
+        {% if profile.email %}
+        <a href="mailto:{{ profile.email }}" class="contact-link glass">Email</a>
+        {% endif %}
+        {% if profile.blog %}
+        <a href="{{ profile.blog if profile.blog.startswith('http') else 'https://' + profile.blog }}" class="contact-link glass" target="_blank" rel="noopener">Website</a>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

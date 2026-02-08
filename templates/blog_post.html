@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - {{ profile.name or profile.login }}{% endblock %}
+{% block css_path %}../style.css{% endblock %}
+{% block js_particles %}../particles.js{% endblock %}
+{% block js_scroll %}../scroll.js{% endblock %}
+{% block home_path %}../index.html{% endblock %}
+{% block nav_projects %}../index.html{% endblock %}
+{% block nav_skills %}../index.html{% endblock %}
+{% block nav_blog %}index.html{% endblock %}
+{% block nav_contact %}../index.html{% endblock %}
+
+{% block content %}
+<article class="section blog-article">
+    <header class="blog-header fade-in">
+        <time>{{ post.date }}</time>
+        <h1>{{ post.title }}</h1>
+    </header>
+    <div class="blog-content glass fade-in">
+        {{ post.html_content|safe }}
+    </div>
+    <a href="index.html" class="back-link fade-in">&larr; Back to all posts</a>
+</article>
+{% endblock %}

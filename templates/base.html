@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ profile.name or profile.login }}{% endblock %}</title>
+    <meta name="description" content="{{ profile.bio or '' }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% block css_path %}style.css{% endblock %}">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="nav">
+        <a href="{% block home_path %}index.html{% endblock %}" class="nav-brand">
+            {{ profile.name or profile.login }}
+        </a>
+        <div class="nav-links">
+            <a href="{% block nav_projects %}index.html{% endblock %}#projects">Projects</a>
+            <a href="{% block nav_skills %}index.html{% endblock %}#skills">Skills</a>
+            {% if blog_posts %}<a href="{% block nav_blog %}blog/index.html{% endblock %}">Blog</a>{% endif %}
+            <a href="{% block nav_contact %}index.html{% endblock %}#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>{{ generated_at }}</p>
+    </footer>
+
+    <script src="{% block js_particles %}particles.js{% endblock %}"></script>
+    <script src="{% block js_scroll %}scroll.js{% endblock %}"></script>
+</body>
+</html>

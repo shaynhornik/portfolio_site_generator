@@ -74,8 +74,7 @@ def api_get(url, token=None):
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            print(f"Error: Resource not found - {url}", file=sys.stderr)
-            sys.exit(1)
+            return None
         if exc.code == 403:
             reset = exc.headers.get("X-RateLimit-Reset")
             msg = "API rate limit exceeded."
@@ -94,12 +93,37 @@ def api_get(url, token=None):
         sys.exit(1)
 
 
+def api_post(url, data, token):
+    """Perform a POST request against the GitHub API."""
+    body = json.dumps(data).encode()
+    req = _build_request(url, token)
+    req.method = "POST"
+    req.add_header("Content-Type", "application/json")
+    req.data = body
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        if exc.code == 422:
+            # Repo already exists or validation error
+            return None
+        print(f"Error: GitHub API returned HTTP {exc.code} for {url}", file=sys.stderr)
+        sys.exit(1)
+    except urllib.error.URLError as exc:
+        print(f"Error: Network request failed - {exc.reason}", file=sys.stderr)
+        sys.exit(1)
+
+
 # ---------------------------------------------------------------------------
 # Data fetching
 # ---------------------------------------------------------------------------
 
 def fetch_profile(username, token=None):
-    return api_get(f"{API_BASE}/users/{username}", token)
+    profile = api_get(f"{API_BASE}/users/{username}", token)
+    if profile is None:
+        print(f"Error: User '{username}' not found.", file=sys.stderr)
+        sys.exit(1)
+    return profile
 
 
 def fetch_repos(username, token=None):

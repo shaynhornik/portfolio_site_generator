@@ -52,7 +52,7 @@ def main(argv=None):
     site_builder.build_site(args.username, token, args.output, args.blog)
 
     if args.deploy:
-        deployer.deploy(args.username, args.output)
+        deployer.deploy(args.username, token, args.output)
 
     print("\nDone!")
 
